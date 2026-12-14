@@ -391,4 +391,3 @@ button,a{-webkit-touch-callout:none;touch-action:manipulation}
 .bio p,.mac .about .bio p{margin:0 0 10px;max-width:none;line-height:1.45}
 .bio p:last-child,.mac .about .bio p:last-child{margin-bottom:0}
 @media(max-height:760px){.bio p,.mac .about .bio p{line-height:1.36;margin-bottom:7px}.bio{margin:12px auto 14px}}
-.noteRole{margin:-6px 0 18px;font-weight:600}

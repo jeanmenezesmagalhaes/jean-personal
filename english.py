@@ -6,7 +6,6 @@ Sou Product Manager e há mais de cinco anos crio produtos digitais em saúde, S
 Comecei longe de produto, na logística, e aos poucos a tecnologia e a escalabilidade das soluções foram me chamando. Em 2021 tive minha primeira oportunidade direta com produtos digitais e, desde então, trabalho para criar soluções tecnológicas para o mundo real.|I started far from product, in logistics, and little by little technology and the idea of solutions that scale kept pulling me in. In 2021 I got my first direct shot at digital products, and since then I’ve been building technology solutions for the real world.
 Hoje meu trabalho gira em torno de IA generativa. Na Sidemed, que cofundei, uso LLMs e agentes no produto e montei avaliações que conferem se as informações de saúde estão certas antes de chegarem ao usuário. Também sou Senior Product Manager na Konnect Insights.|These days most of my work is in generative AI. At Sidemed, which I co-founded, I use LLMs and agents in the product and built evals that check health information is correct before it reaches users. I’m also a Senior Product Manager at Konnect Insights.
 Por aqui, deixei uma pista sobre um|I left a clue here about a
-Senior Product Manager na Konnect Insights<|Senior Product Manager at Konnect Insights<
 App para Mac que procura vagas em dezenas de sites, adapta o currículo ao ATS sem inventar nada e prepara cada candidatura.|Mac app that finds jobs across dozens of sites, tailors your resume to the ATS without inventing anything, and prepares every application.
 E-mail, agenda e assistente de IA num app nativo para Mac.|Email, calendar and an AI assistant in one native Mac app.
 Pesquisa, diagnóstico e novo site para uma surf shop de Pacific Beach que existe desde 1968.|Research, audit and a new website for a Pacific Beach surf shop open since 1968.
@@ -14,7 +13,6 @@ Estúdio que cria sites e apps rápidos para pequenos negócios, feitos para apa
 'Carreira',|'Career',
 'Produtividade',|'Productivity',
 'Agência',|'Agency',
-Sou Product Manager com mais de cinco anos de experiência em produtos digitais de saúde, SaaS B2B e inteligência artificial. Hoje sou Senior Product Manager na Konnect Insights e cofundador da Sidemed.|I’m a Product Manager with over five years of experience building digital products in healthcare, B2B SaaS and AI. I’m currently a Senior Product Manager at Konnect Insights and the co-founder of Sidemed.
 'Cofundador',|'Co-founder',
 mai 2025 – atual|May 2025 – present
 Remoto · Brasil|Remote · Brazil
@@ -57,8 +55,6 @@ Minha trajetória|My career
 Contato|Contact
 Fale comigo|Get in touch
 Redes sociais e música|Social profiles and music
-Leia-me.txt|Readme.txt
-Bloco de Notas|Notes
 Lixeira|Trash
 0 itens|0 items
 Saúde|Health
@@ -136,7 +132,7 @@ Tocando agora|Now playing
 Toque em ▶ no player do Spotify para ouvir aqui.|Press ▶ in the Spotify player to listen here.
 Switch to English|Mudar para português
 title="English">EN|title="Português">PT
-hreflang="en" href="en.html?lang=en"|hreflang="pt-BR" href="index.html?lang=pt"
+hreflang="en" href="en"|hreflang="pt-BR" href="./"
  de '+short| '+short
  de '+now| '+now"""
 for file in ['index.html','desktop.js','genie.js','player.js']:

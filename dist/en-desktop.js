@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s), el=id=>document.getElementById(id)
-const art={folder:'mac-folder',secret:'mac-secret',internet:'mac-safari',mail:'mac-mail',note:'mac-note',trash:'mac-trash',computer:'mac-finder'}
+const art={folder:'mac-folder',secret:'mac-secret',internet:'mac-safari',mail:'mac-mail',trash:'mac-trash',computer:'mac-finder'}
 const ico=id=>'<svg aria-hidden="true" class="ico"><use href="#sym-'+(art[id]||id)+'"/></svg>'
 const ext=(url,body,attr='')=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer" '+attr+'>'+body+'</a>'
 const routes={
@@ -10,7 +10,6 @@ const routes={
  career:['Experience','work','My career'],
  contact:['Contact','mail','Get in touch'],
  web:['Safari','internet','Social profiles and music'],
- note:['Readme.txt','note','Notes'],
  spotify:['Spotify','spotify','Song’s on me',el('playlistLink').href],
  trash:['Trash','trash','0 items'],
  github:['GitHub','github','jeanmenezesmagalhaes','https://github.com/jeanmenezesmagalhaes'],
@@ -25,7 +24,7 @@ const projects=[
  ['Adscendo','Agency','Studio building fast websites and apps for small businesses, made to be found on Google and ChatGPT.','https://adscendo.pro/','adscendo-icon.png'],
 ]
 const social=['github','linkedin','x'], quick=['projects','career','contact']
-const menu=['home',...quick,'secret','web','note','pc','trash','spotify',...social]
+const menu=['home',...quick,'secret','web','pc','trash','spotify',...social]
 function item(id,cls='',detail=false){
  const [name,icon,desc,url]=routes[id]
  const body=(cls==='q'?glyph(id):ico(icon))+'<span>'+name+(detail?'<small>'+desc+'</small>':'')+'</span>'
@@ -34,7 +33,6 @@ function item(id,cls='',detail=false){
 }
 function list(arr,cls='',details=false){return arr.map(id=>item(id,cls,details)).join('')}
 function socials(){return '<div class="socials">'+list(social,'aeroButton')+'</div>'}
-// One bio for About me and Readme.txt, so both always say the same thing.
 const bio=['I’m a Product Manager, and for more than five years I’ve been building digital products in healthcare, B2B SaaS and AI, from early-stage startups to enterprise platforms with clients all over the world.',
  'I started far from product, in logistics, and little by little technology and the idea of solutions that scale kept pulling me in. In 2021 I got my first direct shot at digital products, and since then I’ve been building technology solutions for the real world.',
  'These days most of my work is in generative AI. At Sidemed, which I co-founded, I use LLMs and agents in the product and built evals that check health information is correct before it reaches users. I’m also a Senior Product Manager at Konnect Insights.',
@@ -50,7 +48,6 @@ const paths={
  career:'<rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V4h8v3M2 12q10 4 20 0M12 13v3"/>',
  contact:'<rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="m3 7 9 7 9-7"/>',
  secret:'<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>',
- note:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M4 8h16M8 12h8M8 16h6"/>',
  trash:'<path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7"/>',
  search:'<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>',
  wifi:'<path d="M2 8q10-9 20 0M5 12q7-6 14 0M8 16q4-4 8 0M11 19q1-1 2 0" stroke-width="2.7"/>',
@@ -70,19 +67,19 @@ function macSetup(){
  <button class="optional" data-popup="file">File</button>
  <button class="optional" data-popup="go">Go</button>
  <button class="optional" data-popup="window">Window</button>
- <button class="optional" data-id="note">Help</button>
- <a class="langSwitch" hreflang="pt-BR" href="index.html?lang=pt" aria-label="Mudar para português" title="Português">PT</a>
+ <button class="optional" data-id="home">Help</button>
+ <a class="langSwitch" hreflang="pt-BR" href="./" aria-label="Mudar para português" title="Português">PT</a>
  <button class="network" data-popup="net" aria-label="Connections">${glyph('wifi')}</button>
  <button data-popup="spot" aria-label="Search Spotlight">${glyph('search')}</button>
  <button data-popup="control" class="optional" aria-label="Control Center">${glyph('controls')}</button>
  <time id="macTime"></time>`
- el('sidebar').innerHTML='<strong>Favorites</strong>'+['home',...quick].map(shortcut).join('')+'<strong>Desktop</strong>'+['secret','note','trash'].map(shortcut).join('')
+ el('sidebar').innerHTML='<strong>Favorites</strong>'+['home',...quick].map(shortcut).join('')+'<strong>Desktop</strong>'+['secret','trash'].map(shortcut).join('')
  el('titlebar').insertAdjacentHTML('afterbegin','<button id="sideToggle" aria-label="Show sidebar" data-popup="favorites">'+glyph('side')+'</button>')
  el('search').querySelector('svg').outerHTML=glyph('search')
  el('arrows').querySelectorAll('button').forEach(b=>b.innerHTML='<svg viewBox="0 0 24 24"><path d="M15 4L7 12L15 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 }
 function macDock(){
- const apps=['home','web','contact','note','projects','spotify','github','linkedin','x','trash']
+ const apps=['home','web','contact','projects','spotify','github','linkedin','x','trash']
  const pins=apps.map(id=>{
   const [name,icon,,url]=routes[id]
   let pic=ico(id==='home'?'mac-finder':icon)
@@ -108,7 +105,7 @@ function macDock(){
 }
 function macMenu(id){
  let data={
-  apple:[...social,'home','note'],finder:['home','pc','trash'],file:['projects','secret','note'],go:['home','projects','career','contact','web'],favorites:['home',...quick,'secret','note','trash'],control:['web','contact','spotify','pc'],window:[],spot:[]
+  apple:[...social,'home'],finder:['home','pc','trash'],file:['projects','secret'],go:['home','projects','career','contact','web'],favorites:['home',...quick,'secret','trash'],control:['web','contact','spotify','pc'],window:[],spot:[]
  }
  if(!data[id])return false
  if(id==='apple')$('#menubar [data-popup="apple"]').setAttribute('aria-expanded','true')
@@ -208,7 +205,7 @@ function render(){
   body='<h2>Results for “'+escapeHTML(query)+'”</h2>'+(found.length||pr?'<div class="rows">'+list(found,'row',true)+'</div>'+pr:'<p>No results. Try “Sidemed”, “Contact” or “GitHub”.</p>')
  }else switch(current){
   case 'home':body=profile;break
-  case 'pc':body='<h2>Personal folders</h2><div class="rows">'+list(['home',...quick,'secret','web','note'],'row',true)+'</div>';break
+  case 'pc':body='<h2>Personal folders</h2><div class="rows">'+list(['home',...quick,'secret','web'],'row',true)+'</div>';break
   case 'projects':
    body='<h2>My projects</h2>'+
     '<button class="project secretRow" data-id="secret"><i class="appBadge"><img class="app" src="tom-icon.png" alt="" width="44" height="44">'+ico('secret')+'</i><span><strong>Secret project</strong>There’s a clue inside. Take a look.</span></button>'+
@@ -232,7 +229,6 @@ function render(){
   case 'career':
    body=`<div class="timeline">
     <h2>My career</h2>
-    <p>I’m a Product Manager with over five years of experience building digital products in healthcare, B2B SaaS and AI. I’m currently a Senior Product Manager at Konnect Insights and the co-founder of Sidemed.</p>
     <ol class="jobs">${jobs.map(([company,roles,place,points])=>`<li>
      <div class="jobHead"><h3>${company}</h3><span class="jobMeta">${place}</span></div>
      ${roles.map(([role,period])=>`<div class="role">${role} <span>· ${period}</span></div>`).join('')}
@@ -245,7 +241,6 @@ function render(){
    break
   case 'contact':body='<h2>Get in touch</h2><p>Want to talk about product, technology or a project? Email me or reach out on LinkedIn.</p><div class="email">'+ico('mail')+'<a href="mailto:jeanmenezesmagalhaes@icloud.com">jeanmenezesmagalhaes@icloud.com</a><button id="copy" class="aeroButton">Copy email</button></div>'+socials();break
   case 'web':break
-  case 'note':body='<article><h2>Jean Menezes</h2><p class="noteRole">Senior Product Manager at Konnect Insights</p>'+bio+'</article>';break
   case 'trash':body='<div class="empty">'+ico('trash')+'<h2>The Trash is empty.</h2></div>';break
  }
  const safari=current==='web'&&!query

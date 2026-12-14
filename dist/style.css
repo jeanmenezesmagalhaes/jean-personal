@@ -108,7 +108,6 @@ h3{font-size:17px;font-weight:600;color:#1a4d7d}
 .email .ico{width:35px;height:35px}
 .empty{display:grid;place-items:center;height:100%;align-content:center;gap:12px}
 .empty .ico{width:82px;height:82px}
-article{font-family:Consolas,monospace}article p{margin-bottom:16px}
 footer{bottom:0;left:0;right:0;display:flex;align-items:center;height:var(--task);padding-bottom:env(safe-area-inset-bottom);border-top:1px solid #022350;box-shadow:inset 0 1px #c9ecffad;background:linear-gradient(120deg,transparent 19%,#c0ebff1a 20%,transparent 23% 64%,#eefbff18 68%,transparent 68.1%),linear-gradient(#84c4f276,#346daba8 48%,#0a3a75b3 52%,#2863a79e);backdrop-filter:blur(14px);color:white;user-select:none}
 #pinned{display:flex;align-items:center;height:100%}
 #popup{bottom:var(--task);right:14px;padding:16px;max-height:calc(100% - var(--task) - 12px);overflow:auto;max-width:calc(100% - 12px);background:linear-gradient(white,#eef6ff);box-shadow:0 3px 18px #00102980,inset 0 0 0 1px #779bb6,0 0 0 1px #17517d;border:5px solid #a0c8e8;border-radius:6px;font-size:14px}

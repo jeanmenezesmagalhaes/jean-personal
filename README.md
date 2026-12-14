@@ -12,7 +12,7 @@ for file in dist/*.js; do node --check "$file" || exit 1; done
 python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 ```
 
-Abra [português](http://127.0.0.1:8080/?lang=pt) e [inglês](http://127.0.0.1:8080/?lang=en). Teste a detecção automática numa janela privada sem parâmetros.
+Abra [português](http://127.0.0.1:8080/?lang=pt) e [inglês](http://127.0.0.1:8080/en.html?lang=en). O servidor local precisa do `.html`; no GitHub Pages as URLs ficam limpas (`/` e `/en`). Teste a detecção automática numa janela privada sem parâmetros.
 
 ## Onde editar
 

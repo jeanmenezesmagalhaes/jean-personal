@@ -72,7 +72,7 @@ function savedWindow(){
  image.className = 'windowImage'
  image.append(visual)
  tile.append(image)
- const icon = ['web','note','contact','projects','trash'].includes(current) ? routes[current][1] : 'mac-finder'
+ const icon = ['web','contact','projects','trash'].includes(current) ? routes[current][1] : 'mac-finder'
  tile.insertAdjacentHTML('beforeend',ico(icon))
  return {tile,rect,visual,image,id:current,scroll:{page:page.scrollTop,sidebar:el('sidebar').scrollTop},
     trail:historyIds.slice(),pos,query:input.value,full:win.classList.contains('full'),

@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s), el=id=>document.getElementById(id)
-const art={folder:'mac-folder',secret:'mac-secret',internet:'mac-safari',mail:'mac-mail',note:'mac-note',trash:'mac-trash',computer:'mac-finder'}
+const art={folder:'mac-folder',secret:'mac-secret',internet:'mac-safari',mail:'mac-mail',trash:'mac-trash',computer:'mac-finder'}
 const ico=id=>'<svg aria-hidden="true" class="ico"><use href="#sym-'+(art[id]||id)+'"/></svg>'
 const ext=(url,body,attr='')=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer" '+attr+'>'+body+'</a>'
 const routes={
@@ -10,7 +10,6 @@ const routes={
  career:['Experiência','work','Minha trajetória'],
  contact:['Contato','mail','Fale comigo'],
  web:['Safari','internet','Redes sociais e música'],
- note:['Leia-me.txt','note','Bloco de Notas'],
  spotify:['Spotify','spotify','Song’s on me',el('playlistLink').href],
  trash:['Lixeira','trash','0 itens'],
  github:['GitHub','github','jeanmenezesmagalhaes','https://github.com/jeanmenezesmagalhaes'],
@@ -25,7 +24,7 @@ const projects=[
  ['Adscendo','Agência','Estúdio que cria sites e apps rápidos para pequenos negócios, feitos para aparecer no Google e no ChatGPT.','https://adscendo.pro/','adscendo-icon.png'],
 ]
 const social=['github','linkedin','x'], quick=['projects','career','contact']
-const menu=['home',...quick,'secret','web','note','pc','trash','spotify',...social]
+const menu=['home',...quick,'secret','web','pc','trash','spotify',...social]
 function item(id,cls='',detail=false){
  const [name,icon,desc,url]=routes[id]
  const body=(cls==='q'?glyph(id):ico(icon))+'<span>'+name+(detail?'<small>'+desc+'</small>':'')+'</span>'
@@ -34,7 +33,6 @@ function item(id,cls='',detail=false){
 }
 function list(arr,cls='',details=false){return arr.map(id=>item(id,cls,details)).join('')}
 function socials(){return '<div class="socials">'+list(social,'aeroButton')+'</div>'}
-// One bio for About me and Readme.txt, so both always say the same thing.
 const bio=['Sou Product Manager e há mais de cinco anos crio produtos digitais em saúde, SaaS B2B e inteligência artificial, de startups no começo a plataformas enterprise com clientes ao redor de todo o mundo.',
  'Comecei longe de produto, na logística, e aos poucos a tecnologia e a escalabilidade das soluções foram me chamando. Em 2021 tive minha primeira oportunidade direta com produtos digitais e, desde então, trabalho para criar soluções tecnológicas para o mundo real.',
  'Hoje meu trabalho gira em torno de IA generativa. Na Sidemed, que cofundei, uso LLMs e agentes no produto e montei avaliações que conferem se as informações de saúde estão certas antes de chegarem ao usuário. Também sou Senior Product Manager na Konnect Insights.',
@@ -50,7 +48,6 @@ const paths={
  career:'<rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V4h8v3M2 12q10 4 20 0M12 13v3"/>',
  contact:'<rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="m3 7 9 7 9-7"/>',
  secret:'<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>',
- note:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M4 8h16M8 12h8M8 16h6"/>',
  trash:'<path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7"/>',
  search:'<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>',
  wifi:'<path d="M2 8q10-9 20 0M5 12q7-6 14 0M8 16q4-4 8 0M11 19q1-1 2 0" stroke-width="2.7"/>',
@@ -70,19 +67,19 @@ function macSetup(){
  <button class="optional" data-popup="file">Arquivo</button>
  <button class="optional" data-popup="go">Ir</button>
  <button class="optional" data-popup="window">Janela</button>
- <button class="optional" data-id="note">Ajuda</button>
- <a class="langSwitch" hreflang="en" href="en.html?lang=en" aria-label="Switch to English" title="English">EN</a>
+ <button class="optional" data-id="home">Ajuda</button>
+ <a class="langSwitch" hreflang="en" href="en" aria-label="Switch to English" title="English">EN</a>
  <button class="network" data-popup="net" aria-label="Conexões">${glyph('wifi')}</button>
  <button data-popup="spot" aria-label="Buscar no Spotlight">${glyph('search')}</button>
  <button data-popup="control" class="optional" aria-label="Central de Controle">${glyph('controls')}</button>
  <time id="macTime"></time>`
- el('sidebar').innerHTML='<strong>Favoritos</strong>'+['home',...quick].map(shortcut).join('')+'<strong>Na mesa</strong>'+['secret','note','trash'].map(shortcut).join('')
+ el('sidebar').innerHTML='<strong>Favoritos</strong>'+['home',...quick].map(shortcut).join('')+'<strong>Na mesa</strong>'+['secret','trash'].map(shortcut).join('')
  el('titlebar').insertAdjacentHTML('afterbegin','<button id="sideToggle" aria-label="Mostrar barra lateral" data-popup="favorites">'+glyph('side')+'</button>')
  el('search').querySelector('svg').outerHTML=glyph('search')
  el('arrows').querySelectorAll('button').forEach(b=>b.innerHTML='<svg viewBox="0 0 24 24"><path d="M15 4L7 12L15 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 }
 function macDock(){
- const apps=['home','web','contact','note','projects','spotify','github','linkedin','x','trash']
+ const apps=['home','web','contact','projects','spotify','github','linkedin','x','trash']
  const pins=apps.map(id=>{
   const [name,icon,,url]=routes[id]
   let pic=ico(id==='home'?'mac-finder':icon)
@@ -108,7 +105,7 @@ function macDock(){
 }
 function macMenu(id){
  let data={
-  apple:[...social,'home','note'],finder:['home','pc','trash'],file:['projects','secret','note'],go:['home','projects','career','contact','web'],favorites:['home',...quick,'secret','note','trash'],control:['web','contact','spotify','pc'],window:[],spot:[]
+  apple:[...social,'home'],finder:['home','pc','trash'],file:['projects','secret'],go:['home','projects','career','contact','web'],favorites:['home',...quick,'secret','trash'],control:['web','contact','spotify','pc'],window:[],spot:[]
  }
  if(!data[id])return false
  if(id==='apple')$('#menubar [data-popup="apple"]').setAttribute('aria-expanded','true')
@@ -208,7 +205,7 @@ function render(){
   body='<h2>Resultados para “'+escapeHTML(query)+'”</h2>'+(found.length||pr?'<div class="rows">'+list(found,'row',true)+'</div>'+pr:'<p>Nenhum resultado. Tente “Sidemed”, “Contato” ou “GitHub”.</p>')
  }else switch(current){
   case 'home':body=profile;break
-  case 'pc':body='<h2>Pastas pessoais</h2><div class="rows">'+list(['home',...quick,'secret','web','note'],'row',true)+'</div>';break
+  case 'pc':body='<h2>Pastas pessoais</h2><div class="rows">'+list(['home',...quick,'secret','web'],'row',true)+'</div>';break
   case 'projects':
    body='<h2>Meus projetos</h2>'+
     '<button class="project secretRow" data-id="secret"><i class="appBadge"><img class="app" src="tom-icon.png" alt="" width="44" height="44">'+ico('secret')+'</i><span><strong>Projeto secreto</strong>Tem uma pista nesta pasta. Pode abrir.</span></button>'+
@@ -232,7 +229,6 @@ function render(){
   case 'career':
    body=`<div class="timeline">
     <h2>Minha trajetória</h2>
-    <p>Sou Product Manager com mais de cinco anos de experiência em produtos digitais de saúde, SaaS B2B e inteligência artificial. Hoje sou Senior Product Manager na Konnect Insights e cofundador da Sidemed.</p>
     <ol class="jobs">${jobs.map(([company,roles,place,points])=>`<li>
      <div class="jobHead"><h3>${company}</h3><span class="jobMeta">${place}</span></div>
      ${roles.map(([role,period])=>`<div class="role">${role} <span>· ${period}</span></div>`).join('')}
@@ -245,7 +241,6 @@ function render(){
    break
   case 'contact':body='<h2>Fale comigo</h2><p>Quer conversar sobre produto, tecnologia ou um projeto? Me escreva por e-mail ou pelo LinkedIn.</p><div class="email">'+ico('mail')+'<a href="mailto:jeanmenezesmagalhaes@icloud.com">jeanmenezesmagalhaes@icloud.com</a><button id="copy" class="aeroButton">Copiar e-mail</button></div>'+socials();break
   case 'web':break
-  case 'note':body='<article><h2>Jean Menezes</h2><p class="noteRole">Senior Product Manager na Konnect Insights</p>'+bio+'</article>';break
   case 'trash':body='<div class="empty">'+ico('trash')+'<h2>A Lixeira está vazia.</h2></div>';break
  }
  const safari=current==='web'&&!query

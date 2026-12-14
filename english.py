@@ -2,6 +2,10 @@
 from pathlib import Path
 root=Path(__file__).resolve().parent/'dist'
 pairs="""pt-BR|en-US
+<link rel="canonical" href="https://jeanmenezesmagalhaes.github.io/">|<link rel="canonical" href="https://jeanmenezesmagalhaes.github.io/en">
+<meta property="og:url" content="https://jeanmenezesmagalhaes.github.io/">|<meta property="og:url" content="https://jeanmenezesmagalhaes.github.io/en">
+<meta property="og:locale" content="pt_BR">|<meta property="og:locale" content="en_US">
+Portfólio de Jean Menezes, uma área de trabalho no estilo macOS|Jean Menezes's portfolio, a macOS-style desktop
 Sou Product Manager e há mais de cinco anos crio produtos digitais em saúde, SaaS B2B e inteligência artificial, de startups no começo a plataformas enterprise com clientes ao redor de todo o mundo.|I’m a Product Manager, and for more than five years I’ve been building digital products in healthcare, B2B SaaS and AI, from early-stage startups to enterprise platforms with clients all over the world.
 Comecei longe de produto, na logística, e aos poucos a tecnologia e a escalabilidade das soluções foram me chamando. Em 2021 tive minha primeira oportunidade direta com produtos digitais e, desde então, trabalho para criar soluções tecnológicas para o mundo real.|I started far from product, in logistics, and little by little technology and the idea of solutions that scale kept pulling me in. In 2021 I got my first direct shot at digital products, and since then I’ve been building technology solutions for the real world.
 Hoje meu trabalho gira em torno de IA generativa. Na Sidemed, que cofundei, uso LLMs e agentes no produto e montei avaliações que conferem se as informações de saúde estão certas antes de chegarem ao usuário. Também sou Senior Product Manager na Konnect Insights.|These days most of my work is in generative AI. At Sidemed, which I co-founded, I use LLMs and agents in the product and built evals that check health information is correct before it reaches users. I’m also a Senior Product Manager at Konnect Insights.

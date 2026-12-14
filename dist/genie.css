@@ -1,0 +1,35 @@
+.mac #win.inFlight{visibility:hidden;pointer-events:none}
+.mac .replica[data-part="win"]{
+ position:absolute!important;left:0!important;top:0;transform:none!important;
+ transform-origin:0 0;max-width:none!important;max-height:none!important;
+ margin:0!important;pointer-events:none!important;contain:layout paint;
+ background:linear-gradient(145deg,#f4eaf5 0%,#ffebea 37%,#e4f0ff 82%)!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ box-shadow:none!important;user-select:none
+}
+.mac .replica *{pointer-events:none!important;transition:none!important}
+.mac .replica [data-part="page"],.mac .replica [data-part="sidebar"]{overflow:hidden!important}
+.genieLayer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:12}
+.genieStrip{position:absolute;top:0;left:0;overflow:hidden;transform-origin:0 0;will-change:transform;contain:strict}
+.mac #pinned{--size:min(56px,calc((100vw - 144px)/(10 + min(var(--window-count,0),3))));--gap:6px;--split:18px}
+.mac #pinned .dockIcon,.mac .windowTile{width:var(--size);flex-shrink:0}
+.mac #pinned.hasWindows>.dockIcon:last-child{margin-left:0}
+.mac #pinned.hasWindows>.dockIcon:last-child:before{display:none}
+.dockGroup{display:flex;position:relative;flex-shrink:0;align-items:center;gap:var(--gap);height:100%;padding-left:calc(var(--split) / 2 + var(--gap) / 2);margin-left:calc(var(--split) / 2 - var(--gap) / 2);max-width:calc(3 * var(--size) + 2.5 * var(--gap) + var(--split)/2 + 1px);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.dockGroup::-webkit-scrollbar{display:none}
+.dockGroup:before{content:'';position:sticky;flex:0 0 1px;left:0;height:70%;margin-left:calc(-.5 * var(--split) - var(--gap)/2);margin-right:calc(var(--split) / 2 - var(--gap)/2 - 1px);background:#10102055;box-shadow:1px 0 #fff4}
+.windowTile{position:relative;display:grid;place-items:center;height:100%;border-radius:8px;isolation:isolate}
+.windowTile:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.windowImage{position:relative;overflow:hidden;border-radius:3px;outline:1px solid #16162340;box-shadow:0 2px 5px #070f2670;pointer-events:none;transition:box-shadow .15s}
+.windowTile>.ico{width:42%;height:auto;aspect-ratio:1;position:absolute;right:-2%;bottom:12%;filter:drop-shadow(0 1px 1px #00193973);pointer-events:none}
+.windowTile.traveling>*{visibility:hidden}
+@media(hover:hover){
+ .windowTile:hover .windowImage{outline-color:#fffd;box-shadow:0 0 8px #fff9}
+}
+@media(max-width:720px){
+ .mac #pinned{--gap:clamp(1px,.8vw,5px);--split:8px;--size:min(42px,calc((100vw - 81px)/(10 + min(var(--window-count,0),3))))}
+ .windowTile>.ico{bottom:17%}
+}
+@media(max-height:540px){
+ .mac #pinned{--size:min(34px,calc((100vw - 81px)/(10 + min(var(--window-count,0),3))))}
+}

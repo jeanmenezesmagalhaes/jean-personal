@@ -7,11 +7,26 @@
  const url='https://open.spotify.com/playlist/'+playlistId+'?theme=0'
  let controller,ready=false,playing=false,pending=false,fallback=false,timer
 
- const sample=safariPage.querySelector('.samplePlay')
- sample.onclick=()=>toggle.click()
  const title=widget.querySelector('strong')
  const playlistUri='spotify:playlist:'+playlistId
- let lastUri,playlistArt
+ let lastUri,playlistArt,toastTimer
+ // In-page "now playing" banner. Track data comes from Spotify, so it is set with textContent only.
+ const toast=document.createElement('div')
+ toast.id='nowPlaying'
+ toast.setAttribute('role','status')
+ toast.innerHTML='<img alt="" width="48" height="48"><div><small><svg class="ico" aria-hidden="true"><use href="#sym-spotify"/></svg>Now playing</small><strong></strong><span></span></div>'
+ toast.onclick=()=>toast.classList.remove('show')
+ document.body.append(toast)
+ function notify(src,name){
+   toast.querySelector('img').src=src
+   toast.querySelector('strong').textContent=name
+   toast.querySelector('span').textContent=routes.spotify[2]+' · Spotify'
+   toast.classList.remove('show')
+   void toast.offsetWidth
+   toast.classList.add('show')
+   clearTimeout(toastTimer)
+   toastTimer=setTimeout(()=>toast.classList.remove('show'),5000)
+ }
  function displayArt(image,name){
    widget.querySelector('.widgetArt')?.remove()
    if(image)widget.prepend(image)
@@ -35,12 +50,12 @@
      image.alt=''
      image.src=meta.thumbnail_url
      await image.decode()
-     if(uri===playlistUri){
-       playlistArt=image
-       safariPage.querySelector('.coverLink img').src=image.src
-     }
+     if(uri===playlistUri)playlistArt=image
      // A slower response for a previous track must not replace the current cover.
-     if(uri===lastUri)displayArt(image,meta.title)
+     if(uri===lastUri){
+       displayArt(image,meta.title)
+       if(kind!=='playlist'&&(playing||pending))notify(image.src,meta.title)
+     }
    }catch{
      if(uri===lastUri)displayArt(playlistArt,routes.spotify[2])
    }
@@ -52,8 +67,6 @@
    toggle.title=action
    toggle.setAttribute('aria-busy',String(pending))
    widget.classList.toggle('playing',playing)
-   sample.setAttribute('aria-label',action)
-   sample.querySelector('path').setAttribute('d',playing||pending?'M5 4h5v16H5zm9 0h5v16h-5z':'M6 3L21 12 6 21Z')
  }
  function settle(active){
    clearTimeout(timer)

@@ -5,7 +5,7 @@ const ext=(url,body,attr='')=>'<a href="'+url+'" target="_blank" rel="noopener n
 const routes={
  home:['Sobre mim','user','Jean Menezes'],
  pc:['Computador','computer','Pastas pessoais'],
- projects:['Projetos','folder','2 projetos'],
+ projects:['Projetos','folder','6 projetos'],
  secret:['Projeto secreto','secret','Uma pista para a próxima viagem'],
  career:['Experiência','work','Minha trajetória'],
  contact:['Contato','mail','Fale comigo'],
@@ -18,7 +18,11 @@ const routes={
  x:['X','x','@jean_menezes_','https://x.com/jean_menezes_']
 }
 const projects=[
- ['Sidemed','Saúde','A ideia nasceu com as enchentes de 2024 no Rio Grande do Sul. Hoje, a Sidemed é um passaporte de saúde digital.','https://www.sidemed.com.br/'],
+ ['Sidemed','Saúde','A ideia nasceu com as enchentes de 2024 no Rio Grande do Sul. Hoje, a Sidemed é um passaporte de saúde digital.','https://www.sidemed.com.br/','sidemed-icon.png'],
+ ['Dito','Carreira','App para Mac que procura vagas em dezenas de sites, adapta o currículo ao ATS sem inventar nada e prepara cada candidatura.','','dito-icon.png'],
+ ['Orbit','Produtividade','E-mail, agenda e assistente de IA num app nativo para Mac.','https://github.com/jeanmenezesmagalhaes/homebrew-orbit','orbit-icon.png'],
+ ['Mission Surf','Site','Pesquisa, diagnóstico e novo site para uma surf shop de Pacific Beach que existe desde 1968.','https://mission-surf.vercel.app/','mission-surf-icon.svg'],
+ ['Adscendo','Agência','Estúdio que cria sites e apps rápidos para pequenos negócios, feitos para aparecer no Google e no ChatGPT.','https://adscendo.pro/','adscendo-icon.png'],
 ]
 const social=['github','linkedin','x'], quick=['projects','career','contact']
 const menu=['home',...quick,'secret','web','note','pc','trash','spotify',...social]
@@ -30,7 +34,13 @@ function item(id,cls='',detail=false){
 }
 function list(arr,cls='',details=false){return arr.map(id=>item(id,cls,details)).join('')}
 function socials(){return '<div class="socials">'+list(social,'aeroButton')+'</div>'}
-const profile='<div class="profile"><div class="portrait"><img src="jean.png" alt="Jean Menezes"></div><div class="about"><h1>Jean Menezes</h1><div class="job">Product Manager <span>·</span> Cofundador da '+ext('https://www.sidemed.com.br/','Sidemed')+'</div><div class="place"><svg viewBox="0 0 20 22" aria-hidden="true"><path d="M10 21Q2 12 2 8A8 8 0 1 1 18 8Q18 12 10 21Z" fill="#66839d"/><circle cx="10" cy="8" r="3.4" fill="white"/></svg>Porto Alegre, RS, Brasil</div><p>Crio produtos digitais há mais de cinco anos. Por aqui, deixei uma pista sobre um <button class="secretLink" data-id="secret">projeto secreto</button>.</p>'+socials()+'</div></div>'
+// One bio for About me and Readme.txt, so both always say the same thing.
+const bio=['Sou Product Manager e há mais de cinco anos crio produtos digitais em saúde, SaaS B2B e inteligência artificial, de startups no começo a plataformas enterprise com clientes ao redor de todo o mundo.',
+ 'Comecei longe de produto, na logística, e aos poucos a tecnologia e a escalabilidade das soluções foram me chamando. Em 2021 tive minha primeira oportunidade direta com produtos digitais e, desde então, trabalho para criar soluções tecnológicas para o mundo real.',
+ 'Hoje meu trabalho gira em torno de IA generativa. Na Sidemed, que cofundei, uso LLMs e agentes no produto e montei avaliações que conferem se as informações de saúde estão certas antes de chegarem ao usuário. Também sou Senior Product Manager na Konnect Insights.',
+ 'Por aqui, deixei uma pista sobre um <button class="secretLink" data-id="secret">projeto secreto</button>.'
+].map(text=>'<p>'+text+'</p>').join('')
+const profile='<div class="profile"><div class="portrait"><img src="jean.png" alt="Jean Menezes"></div><div class="about"><h1>Jean Menezes</h1><div class="job">Product Manager <span>·</span> Cofundador da '+ext('https://www.sidemed.com.br/','Sidemed')+'</div><div class="place"><svg viewBox="0 0 20 22" aria-hidden="true"><path d="M10 21Q2 12 2 8A8 8 0 1 1 18 8Q18 12 10 21Z" fill="#66839d"/><circle cx="10" cy="8" r="3.4" fill="white"/></svg>Porto Alegre, RS, Brasil</div><div class="bio">'+bio+'</div>'+socials()+'</div></div>'
 const win=el('win'),desk=el('desktop'),popup=el('popup'),page=el('page'),input=$('#search input')
 el('icons').innerHTML=list(['projects','secret'],'shortcut')
 let current='home',historyIds=['home'],pos=0,closed=false
@@ -65,7 +75,7 @@ function macSetup(){
  <button class="network" data-popup="net" aria-label="Conexões">${glyph('wifi')}</button>
  <button data-popup="spot" aria-label="Buscar no Spotlight">${glyph('search')}</button>
  <button data-popup="control" class="optional" aria-label="Central de Controle">${glyph('controls')}</button>
- <button id="macTime" data-popup="date" aria-label="Data e hora"></button>`
+ <time id="macTime"></time>`
  el('sidebar').innerHTML='<strong>Favoritos</strong>'+['home',...quick].map(shortcut).join('')+'<strong>Na mesa</strong>'+['secret','note','trash'].map(shortcut).join('')
  el('titlebar').insertAdjacentHTML('afterbegin','<button id="sideToggle" aria-label="Mostrar barra lateral" data-popup="favorites">'+glyph('side')+'</button>')
  el('search').querySelector('svg').outerHTML=glyph('search')
@@ -125,17 +135,40 @@ macSetup()
 
 const escapeHTML=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';')
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+const jobs=[
+ ['Sidemed',[['Cofundador','mai 2025 – atual']],'Remoto · Brasil',[
+  'Usuários em mais de 17 países, com cerca de 80% de retenção e sem investimento em marketing.',
+  'Plataforma com LLMs (Claude) e RAG, com guardrails e avaliações para garantir a precisão das informações clínicas.',
+  'Eleita a startup mais promissora do Sul do Brasil em 2025 e aceita no Startup Garage da PUCRS.']],
+ ['Konnect Insights',[['Senior Product Manager','fev 2025 – atual']],'Remoto · EUA',[
+  'Liderei a localização da plataforma para português e espanhol na América Latina.',
+  'Viabilizei mais de US$ 250 mil em oportunidades de expansão na região.',
+  'Avaliei a viabilidade técnica de negócios com AT&amp;T, PagBank, Tokio Marine e Drogaria Araujo.']],
+ ['Newsis · Grupo Ecore',[['Product Manager','mar 2022 – jun 2025'],['Associate Product Manager','mar 2021 – mar 2022']],'Rio Grande do Sul',[
+  'Entreguei de ponta a ponta uma plataforma de chat B2B SaaS multi-tenant usada por mais de 40 empresas.',
+  'Levei a plataforma de zero a mais de 10 milhões de mensagens e mais de R$ 400 mil de MRR com automação por chatbot.',
+  'Contribuí para um crescimento anual de 30% na receita, de R$ 700 mil para R$ 2 milhões.',
+  'Criei indicadores para as 30 unidades franqueadas da Unicontrol e aumentei a receita em R$ 100 mil no primeiro ano.']],
+ ['Creare Sistemas',[['Estágio em Compras e Controle Financeiro','jul 2020 – mar 2021']],'Canoas, RS',[
+  'Negociei com fornecedores nacionais e controlei dados financeiros no SAP Business One.']],
+ ['Cheveste Technology',[['Gestão de Logística e Supply Chain','fev 2019 – mai 2020']],'Canoas, RS',[
+  'Aumentei em R$ 375 mil a acurácia do estoque ao revisar os processos de recebimento e devolução.']]
+]
+
 const keywords={
  spotify:'música ouvir trilha sonora playlist',
  home:'produto tecnologia product manager design inteligência artificial sidemed porto alegre',
- career:'currículo trabalho carreira formação PUCRS PUC-RS sidemed enchentes canoas porto alegre konnect insights saas saúde inteligência artificial',
+ career:'currículo trabalho carreira formação PUCRS PUC-RS sidemed enchentes canoas porto alegre konnect insights saas saúde inteligência artificial newsis ecore unicontrol creare cheveste',
  secret:'Tom viagens',contact:'e-mail email jeanmenezesmagalhaes@icloud.com'
 }
 function searchRoutes(value){
  const term=norm(value.trim())
  return menu.filter(id=>norm(routes[id].join(' ')+' '+(keywords[id]||'')).includes(term))
 }
-const projectRow=(p,i)=>ext(p[3],'<b class="app app'+i+'">'+p[0][0]+'</b><div><h3>'+p[0]+'</h3><span>'+p[2]+'</span></div>','class="project"')
+const projectRow=p=>{
+ const body='<img class="app" src="'+p[4]+'" alt="" width="44" height="44"><div><h3>'+p[0]+'</h3><span>'+p[2]+'</span></div>'
+ return p[3]?ext(p[3],body,'class="project"'):'<div class="project static">'+body+'</div>'
+}
 const audience = {
  linkedin:'2,6 mil seguidores',
  github:'Ver perfil',
@@ -152,11 +185,6 @@ function safariContent(){
   <h2>Minhas redes</h2>
   <div class="networkList">${cards}</div>
   <div class="playlistHeader"><h3>${ico('spotify')}Minha playlist</h3>${ext(routes.spotify[3],'Abrir no Spotify')}</div>
-  <section class="playlistPreview">
-   <a href="${routes.spotify[3]}" target="_blank" rel="noopener noreferrer" class="coverLink"><img alt="Song’s on me" width="88" height="88" src="https://mosaic.scdn.co/300/ab67616d00001e02628103d0e62602f00408345dab67616d00001e026f3ae16571c3d02ce827c43eab67616d00001e02a4cc5d3db722a0531aaeec65ab67616d00001e02dd54dc792b77b640d3a7b1d5"></a>
-   <div class="sample"><strong>Song’s on me</strong><span>Jean Menezes</span><small>No Place · Anubis · Go Ahead On</small></div>
-   <button class="samplePlay" aria-label="Reproduzir Song’s on me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3L21 12 6 21Z"/></svg></button>
-  </section>
   <p class="playHint" role="status" hidden></p>
   <div class="playerBox"><div class="playerMount">Carregando Spotify…</div></div>
  </div>`
@@ -182,15 +210,16 @@ function render(){
   case 'home':body=profile;break
   case 'pc':body='<h2>Pastas pessoais</h2><div class="rows">'+list(['home',...quick,'secret','web','note'],'row',true)+'</div>';break
   case 'projects':
-   body='<h2>Meus projetos</h2>'+projects.map(projectRow).join('')+
-    '<button class="project secretRow" data-id="secret">'+ico('secret')+'<span><strong>Projeto secreto</strong>Tem uma pista nesta pasta. Pode abrir.</span></button>'
+   body='<h2>Meus projetos</h2>'+
+    '<button class="project secretRow" data-id="secret"><i class="appBadge"><img class="app" src="tom-icon.png" alt="" width="44" height="44">'+ico('secret')+'</i><span><strong>Projeto secreto</strong>Tem uma pista nesta pasta. Pode abrir.</span></button>'+
+    projects.map(projectRow).join('')
    break
   case 'secret':
    body=`<section class="teaser">
     <div class="letter">
      <div class="letterTop">${ico('mail')} Uma mensagem para você</div>
      <div class="letterBody">
-      <img src="tom.svg" alt="Mascote do Tom" width="108" height="108">
+      <img src="tom-icon.png" alt="Ícone do Tom" width="108" height="108">
       <div><h2>Oi, eu sou o Tom.</h2>
        <p>Já sabe pra onde vai viajar?</p>
        <p>O Jean me pediu pra guardar segredo, mas posso dar uma pista. Na sua próxima viagem, tudo começa com uma conversa.</p>
@@ -203,7 +232,12 @@ function render(){
   case 'career':
    body=`<div class="timeline">
     <h2>Minha trajetória</h2>
-    <p>Trabalho há mais de cinco anos com produtos digitais nas áreas de saúde, SaaS e inteligência artificial. Hoje sou Senior Product Manager na Konnect Insights.</p>
+    <p>Sou Product Manager com mais de cinco anos de experiência em produtos digitais de saúde, SaaS B2B e inteligência artificial. Hoje sou Senior Product Manager na Konnect Insights e cofundador da Sidemed.</p>
+    <ol class="jobs">${jobs.map(([company,roles,place,points])=>`<li>
+     <div class="jobHead"><h3>${company}</h3><span class="jobMeta">${place}</span></div>
+     ${roles.map(([role,period])=>`<div class="role">${role} <span>· ${period}</span></div>`).join('')}
+     <ul>${points.map(point=>`<li>${point}</li>`).join('')}</ul>
+    </li>`).join('')}</ol>
     <h3>Como nasceu a Sidemed</h3>
     <p>Em maio de 2024, muitas famílias de Canoas perderam exames e receitas nas enchentes do Rio Grande do Sul. Foi daí que nasceu a ideia da Sidemed. Cofundei a empresa para que as pessoas pudessem levar seu histórico de saúde aonde fossem.</p>
     <div class="careerLinks">${ext(routes.linkedin[3],ico('linkedin')+'Ver no LinkedIn','class="aeroButton"')}${ext('https://www.sidemed.com.br/nossa-historia','História da Sidemed','class="aeroButton"')}</div>
@@ -211,7 +245,7 @@ function render(){
    break
   case 'contact':body='<h2>Fale comigo</h2><p>Quer conversar sobre produto, tecnologia ou um projeto? Me escreva por e-mail ou pelo LinkedIn.</p><div class="email">'+ico('mail')+'<a href="mailto:jeanmenezesmagalhaes@icloud.com">jeanmenezesmagalhaes@icloud.com</a><button id="copy" class="aeroButton">Copiar e-mail</button></div>'+socials();break
   case 'web':break
-  case 'note':body='<article><h2>Olá, visitante!</h2><p>Fique à vontade para explorar minha área de trabalho. Fiz deste site uma pequena área de trabalho para reunir as coisas que ando criando.</p><p>Na pasta Projetos estão a Sidemed e uma pasta com um cadeado. Pode abrir, a pista é pra você. E, se quiser trocar uma ideia, meu e-mail está em Contato.</p><p>Jean Menezes</p></article>';break
+  case 'note':body='<article><h2>Jean Menezes</h2><p class="noteRole">Senior Product Manager na Konnect Insights</p>'+bio+'</article>';break
   case 'trash':body='<div class="empty">'+ico('trash')+'<h2>A Lixeira está vazia.</h2></div>';break
  }
  const safari=current==='web'&&!query
@@ -279,25 +313,13 @@ function tick(){
  const short=now.toLocaleDateString('pt-BR',{month:'short'}).replace('.','')
  el('macTime').innerHTML='<span>'+day+', '+now.getDate()+' de '+short+'</span> '+now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})
  el('macTime').title=now.toLocaleDateString('pt-BR',{dateStyle:'full'})
+ el('macTime').dateTime=now.toISOString()
 }
-function calendar(date){
- let m=date.getMonth(),y=date.getFullYear()
- let initial=new Date(y,m,1).getDay(),today=new Date()
- let out='<div class="calTop"><button data-month="-1" aria-label="Mês anterior">‹</button><b>'+date.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})+'</b><button data-month="1" aria-label="Próximo mês">›</button></div><div class="cal">'
- for(const d of 'DSTQQSS')out+='<b>'+d+'</b>'
- for(let i=1-initial;i<=42-initial;i++){
-  let dt=new Date(y,m,i)
-  out+='<span class="'+(dt.getMonth()!==m?'dim':dt.toDateString()===today.toDateString()?'today':'')+'">'+dt.getDate()+'</span>'
- }
- return out+'</div><button id="today">'+today.toLocaleDateString('pt-BR',{dateStyle:'full'})+'</button>'
-}
-let month
 function showPopup(id){
  if(popup.className===id){hidePop();return}
  hidePop();popup.className=id;popup.hidden=false
  if(macMenu(id))return
  switch(id){
- case 'date':month=new Date();popup.innerHTML=calendar(month);break
  case 'net':popup.innerHTML='<b>'+(navigator.onLine?'Conectado à rede':'Sem conexão de rede')+'</b><p>Atalhos da Internet</p>'+list(social,'row');break
 
  }
@@ -305,7 +327,7 @@ function showPopup(id){
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#popup,[data-popup]'))hidePop()})
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button,a');if(!b)return
- const {id,pin,popup:pop,month:offset}=b.dataset
+ const {id,pin,popup:pop}=b.dataset
  if(b.dataset.restore){restoreMac(b.dataset.restore);return}
  if(b.dataset.action){
   const show=win.hidden
@@ -317,8 +339,6 @@ document.addEventListener('click',async e=>{
  if(id)launch(id)
  if(pin)pin===current&&!win.hidden?minimize():launch(pin)
  if(pop)showPopup(pop)
- if(offset){month=new Date(month.getFullYear(),month.getMonth()+Number(offset),1);popup.innerHTML=calendar(month)}
- if(b.id==='today')popup.innerHTML=calendar(month=new Date())
  if(b.tagName==='A')hidePop()
  if(b.id==='copy'){
   try{await navigator.clipboard.writeText('jeanmenezesmagalhaes@icloud.com');b.innerText='Copiado!';setTimeout(()=>b.innerText='Copiar e-mail',2000)}

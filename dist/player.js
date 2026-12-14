@@ -87,8 +87,25 @@
    timer=setTimeout(showPlayer,5000)
    try{controller.resume()}catch{showPlayer()}
  }
+ // Phones and tablets only start audio from a tap inside the Spotify player itself,
+ // so on touch screens the widget opens that player instead of trying to play from outside.
+ const touch=matchMedia('(hover:none) and (pointer:coarse)')
+ const link=el('playlistLink')
+ function touchLabel(){
+   const label=touch.matches?'Ouvir a playlist aqui':link.dataset.label
+   link.setAttribute('aria-label',label)
+   link.title=label
+ }
+ link.dataset.label=link.getAttribute('aria-label')
+ touchLabel()
+ touch.addEventListener?.('change',touchLabel)
+ link.addEventListener('click',e=>{
+   if(!touch.matches)return
+   e.preventDefault()
+   showPlayer()
+ })
  toggle.onclick=()=>{
-   if(fallback)return showPlayer()
+   if(fallback || (touch.matches && !playing && !pending))return showPlayer()
    if(pending || playing){
      controller?.pause()
      settle(false)

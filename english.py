@@ -122,6 +122,7 @@ Pausar|Pause
 Reproduzir|Play
 Tocando agora|Now playing
 Toque em ▶ no player do Spotify para ouvir aqui.|Press ▶ in the Spotify player to listen here.
+Ouvir a playlist aqui|Listen to the playlist here
 Switch to English|Mudar para português
 title="English">EN|title="Português">PT
 hreflang="en" href="en"|hreflang="pt-BR" href="./"

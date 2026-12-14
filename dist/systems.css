@@ -383,3 +383,21 @@ button,a{-webkit-touch-callout:none;touch-action:manipulation}
 .bio p,.mac .about .bio p{margin:0 0 10px;max-width:none;line-height:1.45}
 .bio p:last-child,.mac .about .bio p:last-child{margin-bottom:0}
 @media(max-height:760px){.bio p,.mac .about .bio p{line-height:1.36;margin-bottom:7px}.bio{margin:12px auto 14px}}
+
+/* Phones in portrait: the open window takes the space the Dock used, so there is more room to read. */
+@media(max-width:720px) and (min-height:511px){
+ .mac:has(#win:not([hidden])){--task:0px}
+ .mac:has(#win:not([hidden])) footer{display:none}
+ .mac{--bar:46px}
+ .mac #win:not(.full){top:69px;bottom:calc(8px + env(safe-area-inset-bottom));height:auto;transform:translateX(-50%)}
+ .mac #quick{padding:4px 2px}
+ .mac .q{flex:1;max-width:none;padding:3px 0;gap:3px;font-size:12px;color:#6e6e73}
+ .mac .q .glyph{color:#8e8e93}
+ .mac .q.on{color:#0678e6;font-weight:600}
+ .mac .q.on .glyph{color:#0678e6}
+}
+@media(max-width:720px) and (min-height:511px) and (max-height:700px){
+ .mac #win:not(.full){top:60px}
+}
+@media(hover:none){.mac .q:hover{background:none}}
+@media(max-width:830px){.mac .q.on{color:#0678e6;font-weight:600}}

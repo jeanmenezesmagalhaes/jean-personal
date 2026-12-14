@@ -228,7 +228,9 @@ function render(){
 
  page.className=query?'sub':current==='home'?'homePage':current==='secret'?'secretPage':'sub'
  page.scrollTop=0
- el('quick').innerHTML=list((quick.includes(current)?['home',...quick.filter(k=>k!==current)]:quick),'q',true)
+ // Fixed tab bar (phones): the four sections always in the same place, the open one highlighted.
+ el('quick').innerHTML=list(['home',...quick],'q',true)
+ el('quick').querySelectorAll('.q').forEach(b=>{const on=b.dataset.id===current;b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')})
  macDock()
 }
 function hidePop(){
@@ -250,7 +252,7 @@ function launch(id,record=true){
 function minimize(close=false){
  hidePop()
  if(!close)return minimizeMac()
- win.hidden=true;closed=close;$('.finderName').textContent='Finder';macDock()
+ win.hidden=true;closed=close;macDock()
  if(close){historyIds=['home'];pos=0;current='home'}
 }
 function maximize(){

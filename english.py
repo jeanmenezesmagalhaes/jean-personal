@@ -43,7 +43,6 @@ fev 2019 – mai 2020|Feb 2019 – May 2020
 Aumentei em R$ 375 mil a acurácia do estoque ao revisar os processos de recebimento e devolução.|Improved inventory accuracy by R$375K by redesigning receiving and return processes.
 Jean Menezes, seus projetos de tecnologia e sua trajetória em produto, em uma área de trabalho inspirada no macOS.|Jean Menezes, his projects and his career in product through a macOS-inspired desktop.
 Conheça Jean|Meet Jean
-e cofundador da Sidemed|and Sidemed co-founder
 Cofundador da|Co-founder of
 Brasil|Brazil
 Sobre mim|About me

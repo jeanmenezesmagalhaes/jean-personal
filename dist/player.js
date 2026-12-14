@@ -6,6 +6,17 @@
  const playlistId=new URL(routes.spotify[3]).pathname.split('/').pop()
  const url='https://open.spotify.com/playlist/'+playlistId+'?theme=0'
  let controller,ready=false,playing=false,pending=false,fallback=false,timer
+ // Phones and tablets only start audio from a tap inside the Spotify player itself.
+ // There the widget becomes Spotify's own compact player, so one tap on its ▶ starts the music.
+ const inline=matchMedia('(hover:none) and (pointer:coarse) and (max-width:1070px)').matches
+ // Spotify replaces the mount element with its frame, so the frame's home is its parent.
+ const home=inline?document.createElement('div'):box
+ const mount=inline?home.appendChild(document.createElement('div')):box.querySelector('.playerMount')
+ if(inline){
+   document.documentElement.classList.add('spotifyInline')
+   home.className='widgetPlayer'
+   widget.append(home)
+ }
 
  const title=widget.querySelector('strong')
  const playlistUri='spotify:playlist:'+playlistId
@@ -125,16 +136,16 @@
    frame.title='Minha playlist no Spotify'
    frame.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture'
    frame.src=url.replace('/playlist/','/embed/playlist/')
-   box.replaceChildren(frame)
+   home.replaceChildren(frame)
    if(pending)showPlayer()
  }
  window.onSpotifyIframeApiReady=api=>{
    if(fallback)return
    try{
-     api.createController(box.querySelector('.playerMount'),{uri:playlistUri,width:'100%',height:352},player=>{
+     api.createController(mount,{uri:playlistUri,width:'100%',height:inline?80:352},player=>{
        if(fallback)return
        controller=player
-       const frame=box.querySelector('iframe')
+       const frame=home.querySelector('iframe')
        if(frame){
          // Safari starts hidden. Lazy loading would block the desktop Play button.
          frame.loading='eager'

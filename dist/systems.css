@@ -98,9 +98,6 @@ button,a{-webkit-touch-callout:none;touch-action:manipulation}
 .mac #popup .row .ico{width:22px;height:22px}
 .mac #popup.net{left:auto;right:8px;padding:15px;width:max-content}
 .mac #popup.favorites{top:var(--below);max-height:calc(100% - var(--below) - var(--task))}
-.mac #popup.spot{top:max(calc(var(--menu) + 12px),calc(18% - var(--keyboard)));left:50%;transform:translateX(-50%);width:min(540px,94vw);border-radius:17px;padding:10px}
-.spotField{display:flex;align-items:center;border-bottom:1px solid #0002;padding:7px 10px 13px;gap:12px;margin-bottom:7px}
-.spotField input{font-size:20px;background:none;border:0;outline:0;min-width:0;flex:1}
 @media(max-width:1070px){
  .mac #win{width:min(832px,calc(100% - 60px))}
  .mac #desktop:has(#win:not([hidden])) #icons{visibility:hidden}
@@ -196,15 +193,11 @@ button,a{-webkit-touch-callout:none;touch-action:manipulation}
 }
 
 .mac #menubar [aria-expanded="true"]{background:#ffffff40}
-.mac #popup.apple{left:6px}
-.mac #popup.apple .row,.mac #popup.apple .mItem{min-height:38px}
-.mac #popup.apple .row:nth-child(4){margin-top:9px;position:relative}
-.mac #popup.apple .row:nth-child(4)::before{content:"";height:1px;position:absolute;left:6px;right:6px;top:-6px;background:#30283235}
-@media(pointer:coarse){.mac #popup.apple .row,.mac #popup.apple .mItem{min-height:44px}}
 
 /* Playlist on the desktop */
-.mac #menubar .network{margin-left:auto}
-.mac #menubar .finderName+.optional{margin-left:0}
+.mac #menubar .langSwitch{margin-right:auto}
+.mac #menubar>.static:hover{background:none}
+.mac #menubar>.static{cursor:default}
 #spotifyWidget{
  --widget:clamp(155px,calc(50vw - 474px),200px);
  position:absolute;top:22px;left:22px;display:flex;flex-direction:column;align-items:flex-start;
@@ -262,7 +255,6 @@ button,a{-webkit-touch-callout:none;touch-action:manipulation}
  .record{right:16px}
  #spotifyWidget strong{padding-left:8px}
  .mac #menubar .network{display:none}
- .mac #menubar [data-popup="spot"]{margin-left:auto}
 }
 @media(max-height:610px) and (max-width:720px){
  .mac .portrait{width:60px;height:60px;margin-bottom:6px}

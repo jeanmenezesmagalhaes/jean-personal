@@ -60,15 +60,7 @@ Lixeira|Trash
 Saúde|Health
 A ideia nasceu com as enchentes de 2024 no Rio Grande do Sul. Hoje, a Sidemed é um passaporte de saúde digital.|The 2024 floods in Rio Grande do Sul inspired Sidemed, a digital health passport.
 nova aba|new tab
-Menu Apple|Apple menu
-Redes sociais e menu Apple|Social profiles and Apple menu
-Arquivo|File
->Ir<|>Go<
 Janela|Window
-Ajuda|Help
-Conexões|Connections
-Buscar no Spotlight|Search Spotlight
-Central de Controle|Control Center
 Favoritos|Favorites
 Na mesa|Desktop
 Mostrar barra lateral|Show sidebar
@@ -76,7 +68,6 @@ Mostrar janela|Show window
 Minimizar|Minimize
 Restaurar|Restore
 Maximizar|Maximize
-Busca do Spotlight|Spotlight search
 Nenhum resultado. Tente “Sidemed”, “Contact” ou “GitHub”.|No results. Try “Sidemed”, “Contact” or “GitHub”.
 Nenhum resultado|No results
 música ouvir trilha sonora playlist|music listen soundtrack playlist
@@ -112,9 +103,6 @@ Copiar e-mail|Copy email
 Copiado!|Copied!
 E-mail selecionado|Email selected
 A Trash está vazia.|The Trash is empty.
-Conectado à rede|Connected
-Sem conexão de rede|Offline
-Atalhos da Internet|Internet shortcuts
 Barra de menus|Menu bar
 Área de trabalho|Desktop
 Abrir Song’s on me no Spotify|Open Song’s on me in Spotify

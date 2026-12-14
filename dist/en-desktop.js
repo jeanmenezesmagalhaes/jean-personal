@@ -62,16 +62,10 @@ function macSetup(){
  prepareWindowStyles()
  document.querySelector('meta[name="theme-color"]').content='#536d8a'
  el('pinned').setAttribute('aria-label','Dock')
- el('menubar').innerHTML=`<button data-popup="apple" aria-label="Apple menu" aria-haspopup="true" aria-expanded="false" title="Social profiles and Apple menu">${ico('mac-logo')}</button>
- <button data-popup="finder" class="finderName">Finder</button>
- <button class="optional" data-popup="file">File</button>
- <button class="optional" data-popup="go">Go</button>
- <button class="optional" data-popup="window">Window</button>
- <button class="optional" data-id="home">Help</button>
+ el('menubar').innerHTML=`<span class="static" aria-hidden="true">${ico('mac-logo')}</span>
+ <span class="finderName static">Jean Menezes</span>
  <a class="langSwitch" hreflang="pt-BR" href="./" aria-label="Mudar para português" title="Português">PT</a>
- <button class="network" data-popup="net" aria-label="Connections">${glyph('wifi')}</button>
- <button data-popup="spot" aria-label="Search Spotlight">${glyph('search')}</button>
- <button data-popup="control" class="optional" aria-label="Control Center">${glyph('controls')}</button>
+ <span class="network static" aria-hidden="true">${glyph('wifi')}</span>
  <time id="macTime"></time>`
  el('sidebar').innerHTML='<strong>Favorites</strong>'+['home',...quick].map(shortcut).join('')+'<strong>Desktop</strong>'+['secret','trash'].map(shortcut).join('')
  el('titlebar').insertAdjacentHTML('afterbegin','<button id="sideToggle" aria-label="Show sidebar" data-popup="favorites">'+glyph('side')+'</button>')
@@ -104,28 +98,12 @@ function macDock(){
  el('sidebar').querySelectorAll('button').forEach(b=>b.classList.toggle('chosen',b.dataset.id===current))
 }
 function macMenu(id){
- let data={
-  apple:[...social,'home'],finder:['home','pc','trash'],file:['projects','secret'],go:['home','projects','career','contact','web'],favorites:['home',...quick,'secret','trash'],control:['web','contact','spotify','pc'],window:[],spot:[]
- }
- if(!data[id])return false
- if(id==='apple')$('#menubar [data-popup="apple"]').setAttribute('aria-expanded','true')
- const actions='<button class="mItem" data-action="toggle">'+(win.hidden?'Show window':'Minimize')+'</button><button class="mItem" data-action="zoom">'+(win.classList.contains('full')?'Restore':'Maximize')+'</button>'
- popup.innerHTML=list(data[id],'row')+(id==='window'?actions:'')
- const trigger=document.querySelector('[data-popup="'+id+'"]')
- const r=trigger.getBoundingClientRect()
+ // Only the sidebar toggle still opens a menu. The top bar is display-only.
+ if(id!=='favorites')return false
+ popup.innerHTML=list(['home',...quick,'secret','trash'],'row')
+ const r=document.querySelector('[data-popup="favorites"]').getBoundingClientRect()
  popup.style.setProperty('--left',Math.max(5,Math.min(innerWidth-232,r.left))+'px')
- if(id==='favorites')popup.style.setProperty('--below',r.bottom+3+'px')
- if(id==='spot'){
-   popup.innerHTML='<label class="spotField">'+glyph('search')+'<input id="lookup" type="search" aria-label="Buscar" placeholder="Spotlight search" autocomplete="off"></label><div id="matches"></div>'
-   const search=el('lookup')
-   search.oninput=()=>{
-    const value=norm(search.value.trim())
-    let matches=searchRoutes(value)
-    el('matches').innerHTML=(value?list(matches,'row')+projects.map((p,i)=>norm(p.join(' ')).includes(value)?projectRow(p,i):'').join(''):list(['home',...quick,'secret'],'row'))||'<p>No results</p>'
-   }
-   search.oninput();search.focus()
-   search.onkeydown=e=>{if(e.key==='Enter')el('matches').querySelector('button,a')?.click()}
- }
+ popup.style.setProperty('--below',r.bottom+3+'px')
  return true
 }
 macSetup()
@@ -254,7 +232,6 @@ function render(){
  macDock()
 }
 function hidePop(){
- $('#menubar [data-popup="apple"]').setAttribute('aria-expanded','false')
  popup.hidden=true;popup.className='';popup.innerHTML=''}
 function center(){win.style.left='';win.style.top='';win.style.transform=''}
 function launch(id,record=true){
@@ -313,11 +290,7 @@ function tick(){
 function showPopup(id){
  if(popup.className===id){hidePop();return}
  hidePop();popup.className=id;popup.hidden=false
- if(macMenu(id))return
- switch(id){
- case 'net':popup.innerHTML='<b>'+(navigator.onLine?'Connected':'Offline')+'</b><p>Internet shortcuts</p>'+list(social,'row');break
-
- }
+ macMenu(id)
 }
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#popup,[data-popup]'))hidePop()})
 document.addEventListener('click',async e=>{
